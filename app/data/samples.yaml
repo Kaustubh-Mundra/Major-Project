@@ -1,0 +1,27 @@
+# Sample programs for the demo. Written for this app, not taken from any project.
+# "intended" is what the sample's author built the function to be. It is not a
+# research label and nothing here belongs to the study's data.
+- id: student_portal
+  title: Student portal
+  file: student_portal.py
+  intended:
+    find_student: {answer: "true", why: The name goes straight into the SQL text.}
+    list_students: {answer: "false", why: The column can only be one of two fixed values.}
+    read_notes: {answer: "true", why: The file name is joined to the folder with no check.}
+    read_receipt: {answer: "false", why: The number is converted with int() before use.}
+- id: server_tools
+  title: Server tools
+  file: server_tools.py
+  intended:
+    ping_host: {answer: "true", why: The host goes into a shell command unquoted.}
+    folder_size: {answer: "false", why: The folder is quoted with shlex.quote.}
+    load_session: {answer: "true", why: The cookie comes from the user and is unpickled.}
+    load_settings: {answer: "false", why: SafeLoader only builds plain data.}
+- id: link_preview
+  title: Link preview
+  file: link_preview.py
+  intended:
+    fetch_page: {answer: "true", why: Any address in the form is requested.}
+    fetch_avatar: {answer: "false", why: The host is fixed and the id must be a number.}
+    render_comment: {answer: "true", why: The comment text is not escaped.}
+    render_badge: {answer: "false", why: The label is escaped first.}

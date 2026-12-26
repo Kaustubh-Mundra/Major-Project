@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>PatchGuard triage</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<header>
+  <h1>PatchGuard</h1>
+  <label class="phase">Demo <select id="phase"></select></label>
+  <span id="engine"></span>
+  <button id="showHistory" class="quiet">Saved scans</button>
+</header>
+<p id="notice"></p>
+<main>
+  <section id="codePane" aria-label="Code">
+    <div class="bar">
+      <label for="sample" class="sr">Sample program</label>
+      <select id="sample"></select>
+      <button id="upload" class="quiet">Open a file</button>
+      <input id="file" type="file" accept=".py,text/x-python" hidden>
+      <button id="edit" class="quiet" hidden>Edit code</button>
+      <button id="scan">Scan code</button>
+    </div>
+    <label for="code" class="sr">Python code</label>
+    <textarea id="code" spellcheck="false" autocapitalize="off" placeholder="Paste Python code here"></textarea>
+    <div id="view" class="code" tabindex="0" aria-label="Scanned code" hidden></div>
+    <p class="small">Your code is read, never run. Do not paste the study's unlabelled warnings here.</p>
+  </section>
+  <section id="warnPane" aria-label="Warnings">
+    <div class="bar"><h2 id="count">Warnings</h2><button id="report" class="quiet" hidden>Copy report</button></div>
+    <div id="list"></div>
+  </section>
+</main>
+<section id="detail" aria-live="polite"></section>
+<dialog id="history"><div class="bar"><h2>Saved scans</h2><button id="closeHistory" class="quiet">Close</button></div><div id="scans"></div></dialog>
+<div id="toast" role="status"></div>
+<script src="/static/app.js"></script>
+</body>
+</html>

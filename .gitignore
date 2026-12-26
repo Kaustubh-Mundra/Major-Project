@@ -1,0 +1,7 @@
+# This repository is public, so everything is ignored until it is added here on purpose.
+/*
+!/.gitignore
+!/README.md
+!/app/
+__pycache__/
+.venv/

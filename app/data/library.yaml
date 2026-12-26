@@ -1,0 +1,242 @@
+# SAMPLE example pairs, written for this app. They are not real CVEs.
+# The study will use pairs from real fix commits instead. Same shape, different data.
+- id: SAMPLE-01
+  cwe: CWE-89
+  title: Order search by status
+  vulnerable: |
+    def orders_by_status(db, status):
+        sql = "SELECT id, total FROM orders WHERE status = '" + status + "'"
+        cursor = db.cursor()
+        cursor.execute(sql)
+        return cursor.fetchall()
+  patched: |
+    def orders_by_status(db, status):
+        sql = "SELECT id, total FROM orders WHERE status = ?"
+        cursor = db.cursor()
+        cursor.execute(sql, (status,))
+        return cursor.fetchall()
+- id: SAMPLE-02
+  cwe: CWE-89
+  title: Login lookup
+  vulnerable: |
+    def find_account(conn, email):
+        query = f"SELECT id, email FROM accounts WHERE email = '{email}'"
+        row = conn.execute(query).fetchone()
+        return row
+  patched: |
+    def find_account(conn, email):
+        query = "SELECT id, email FROM accounts WHERE email = ?"
+        row = conn.execute(query, (email,)).fetchone()
+        return row
+- id: SAMPLE-03
+  cwe: CWE-89
+  title: Sorted product list
+  vulnerable: |
+    def list_products(conn, order):
+        query = f"SELECT id, title FROM products ORDER BY {order}"
+        return conn.execute(query).fetchall()
+  patched: |
+    def list_products(conn, order):
+        if order not in ("title", "price"):
+            order = "title"
+        query = f"SELECT id, title FROM products ORDER BY {order}"
+        return conn.execute(query).fetchall()
+- id: SAMPLE-04
+  cwe: CWE-78
+  title: Image resize command
+  vulnerable: |
+    def resize_image(filename, width):
+        command = f"convert {filename} -resize {width} out.png"
+        return subprocess.run(command, shell=True, check=True)
+  patched: |
+    def resize_image(filename, width):
+        command = ["convert", "--", filename, "-resize", str(int(width)), "out.png"]
+        return subprocess.run(command, check=True)
+- id: SAMPLE-05
+  cwe: CWE-78
+  title: DNS lookup page
+  vulnerable: |
+    def lookup(domain):
+        command = "nslookup " + domain
+        result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        return result.stdout
+  patched: |
+    def lookup(domain):
+        command = "nslookup " + shlex.quote(domain)
+        result = subprocess.run(command, shell=True, capture_output=True, text=True)
+        return result.stdout
+- id: SAMPLE-06
+  cwe: CWE-78
+  title: Log archive
+  vulnerable: |
+    def archive_logs(name):
+        target = "/backup/" + name + ".tar.gz"
+        os.system("tar czf " + target + " /var/log/app")
+        return target
+  patched: |
+    def archive_logs(name):
+        if not re.fullmatch(r"[A-Za-z0-9_-]+", name):
+            raise ValueError("bad archive name")
+        target = "/backup/" + name + ".tar.gz"
+        subprocess.run(["tar", "czf", target, "/var/log/app"], check=True)
+        return target
+- id: SAMPLE-07
+  cwe: CWE-22
+  title: Template reader
+  vulnerable: |
+    def read_template(root, name):
+        path = os.path.join(root, name)
+        with open(path, encoding="utf-8") as handle:
+            return handle.read()
+  patched: |
+    def read_template(root, name):
+        root = os.path.realpath(root)
+        path = os.path.realpath(os.path.join(root, name))
+        if os.path.commonpath([root, path]) != root:
+            raise PermissionError(name)
+        with open(path, encoding="utf-8") as handle:
+            return handle.read()
+- id: SAMPLE-08
+  cwe: CWE-22
+  title: Attachment download
+  vulnerable: |
+    def attachment(folder, filename):
+        path = folder / filename
+        with open(path, "rb") as handle:
+            return handle.read()
+  patched: |
+    def attachment(folder, filename):
+        path = (folder / filename).resolve()
+        if not path.is_relative_to(folder.resolve()):
+            raise PermissionError(filename)
+        with open(path, "rb") as handle:
+            return handle.read()
+- id: SAMPLE-09
+  cwe: CWE-22
+  title: Upload saver
+  vulnerable: |
+    def save_upload(upload_dir, filename, data):
+        path = os.path.join(upload_dir, filename)
+        with open(path, "wb") as handle:
+            handle.write(data)
+        return path
+  patched: |
+    def save_upload(upload_dir, filename, data):
+        path = os.path.join(upload_dir, uuid.uuid4().hex)
+        with open(path, "wb") as handle:
+            handle.write(data)
+        return path
+- id: SAMPLE-10
+  cwe: CWE-79
+  title: Search heading
+  vulnerable: |
+    def search_heading(term, count):
+        return f"<h2>{count} results for {term}</h2>"
+  patched: |
+    def search_heading(term, count):
+        term = html.escape(term)
+        return f"<h2>{count} results for {term}</h2>"
+- id: SAMPLE-11
+  cwe: CWE-79
+  title: Profile card
+  vulnerable: |
+    def profile_card(name, bio):
+        title = html.escape(name)
+        return f"<section><h3>{title}</h3><p>{bio}</p></section>"
+  patched: |
+    def profile_card(name, bio):
+        title = html.escape(name)
+        about = html.escape(bio)
+        return f"<section><h3>{title}</h3><p>{about}</p></section>"
+- id: SAMPLE-12
+  cwe: CWE-79
+  title: Website link
+  vulnerable: |
+    def website_link(url, label):
+        text = html.escape(label)
+        return f"<a href='{url}'>{text}</a>"
+  patched: |
+    def website_link(url, label):
+        text = html.escape(label)
+        if not url.startswith(("http://", "https://")):
+            url = "#"
+        return f"<a href='{html.escape(url, quote=True)}'>{text}</a>"
+- id: SAMPLE-13
+  cwe: CWE-502
+  title: Shopping cart cookie
+  vulnerable: |
+    def read_cart(cookie):
+        data = base64.b64decode(cookie)
+        cart = pickle.loads(data)
+        return cart
+  patched: |
+    def read_cart(cookie):
+        data = base64.b64decode(cookie)
+        cart = json.loads(data)
+        return cart
+- id: SAMPLE-14
+  cwe: CWE-502
+  title: Build file parser
+  vulnerable: |
+    def parse_build_file(text):
+        config = yaml.load(text, Loader=yaml.UnsafeLoader)
+        return config["steps"]
+  patched: |
+    def parse_build_file(text):
+        config = yaml.load(text, Loader=yaml.SafeLoader)
+        return config["steps"]
+- id: SAMPLE-15
+  cwe: CWE-502
+  title: Job queue worker
+  vulnerable: |
+    def next_job(queue):
+        message = queue.receive()
+        job = pickle.loads(message.body)
+        return job.name, job.arguments
+  patched: |
+    def next_job(queue):
+        message = queue.receive()
+        job = json.loads(message.body)
+        return str(job["name"]), list(job["arguments"])
+- id: SAMPLE-16
+  cwe: CWE-918
+  title: Webhook tester
+  vulnerable: |
+    def test_webhook(form):
+        target = form["target"]
+        response = requests.post(target, json={"ping": True}, timeout=5)
+        return response.status_code
+  patched: |
+    def test_webhook(form):
+        target = form["target"]
+        if urlparse(target).hostname not in ALLOWED_HOSTS:
+            raise ValueError("host not allowed")
+        response = requests.post(target, json={"ping": True}, timeout=5, allow_redirects=False)
+        return response.status_code
+- id: SAMPLE-17
+  cwe: CWE-918
+  title: Remote image import
+  vulnerable: |
+    def import_image(url):
+        response = requests.get(url, timeout=10)
+        return response.content
+  patched: |
+    def import_image(image_id):
+        url = f"https://images.example.com/{int(image_id)}.jpg"
+        response = requests.get(url, timeout=10, allow_redirects=False)
+        return response.content
+- id: SAMPLE-18
+  cwe: CWE-918
+  title: Feed reader
+  vulnerable: |
+    def read_feed(host):
+        url = "http://" + host + "/feed.xml"
+        response = requests.get(url, timeout=5)
+        return response.text
+  patched: |
+    def read_feed(host):
+        if host not in FEED_HOSTS:
+            raise ValueError("unknown feed")
+        url = "https://" + host + "/feed.xml"
+        response = requests.get(url, timeout=5, allow_redirects=False)
+        return response.text

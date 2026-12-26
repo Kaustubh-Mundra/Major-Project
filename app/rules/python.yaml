@@ -1,0 +1,95 @@
+# PatchGuard demo rules, written for this app.
+# They are broad on purpose: a broad rule finds real problems and also raises
+# false alarms, which is the situation triage is for.
+# The study must use its own frozen Semgrep ruleset, not this file.
+rules:
+  - id: sql-built-from-string
+    languages: [python]
+    severity: ERROR
+    message: SQL text is built from a variable and then executed. If the variable can be controlled from outside, the query can be changed.
+    metadata: {cwe: CWE-89, title: SQL built from a string}
+    pattern-either:
+      - pattern: $C.execute(f"...{$X}...", ...)
+      - pattern: $C.execute("..." + $X, ...)
+      - pattern: $C.execute("..." % $X, ...)
+      - pattern: $C.execute("...".format(...), ...)
+      - patterns:
+          - pattern: $C.execute($Q, ...)
+          - pattern-either:
+              - pattern-inside: |
+                  $Q = f"...{$X}..."
+                  ...
+              - pattern-inside: |
+                  $Q = "..." + $X
+                  ...
+              - pattern-inside: |
+                  $Q = "..." % $X
+                  ...
+              - pattern-inside: |
+                  $Q = "...".format(...)
+                  ...
+
+  - id: shell-command-from-variable
+    languages: [python]
+    severity: ERROR
+    message: A shell command is built from a variable. Special characters in the variable could run other commands.
+    metadata: {cwe: CWE-78, title: Shell command from a variable}
+    pattern-either:
+      - patterns:
+          - pattern: subprocess.$F($CMD, ..., shell=True, ...)
+          - pattern-not: subprocess.$F("...", ..., shell=True, ...)
+      - patterns:
+          - pattern: os.system($CMD)
+          - pattern-not: os.system("...")
+      - patterns:
+          - pattern: os.popen($CMD, ...)
+          - pattern-not: os.popen("...", ...)
+
+  - id: file-path-from-variable
+    languages: [python]
+    severity: WARNING
+    message: A file path is built from a variable and then opened. A value such as ../ could reach files outside the intended folder.
+    metadata: {cwe: CWE-22, title: File path from a variable}
+    patterns:
+      - pattern: open($P, ...)
+      - pattern-either:
+          - pattern-inside: |
+              $P = os.path.join(..., $X, ...)
+              ...
+          - pattern-inside: |
+              $P = $BASE / $X
+              ...
+      - pattern-not-inside: |
+          $P = os.path.join("...", "...")
+          ...
+
+  - id: html-built-from-string
+    languages: [python]
+    severity: WARNING
+    message: HTML is built from a variable and returned. If the variable holds markup, the browser will run it.
+    metadata: {cwe: CWE-79, title: HTML built from a string}
+    patterns:
+      - pattern: return f"...{$X}..."
+      - pattern-regex: return f["'].*<[a-zA-Z]
+
+  - id: object-loaded-from-data
+    languages: [python]
+    severity: ERROR
+    message: Data is turned back into Python objects. With an unsafe loader, crafted data can run code.
+    metadata: {cwe: CWE-502, title: Objects loaded from data}
+    pattern-either:
+      - pattern: pickle.loads(...)
+      - pattern: pickle.load(...)
+      - pattern: yaml.load(...)
+
+  - id: request-to-variable-url
+    languages: [python]
+    severity: WARNING
+    message: The server requests a URL held in a variable. If a user controls it, the server can be made to contact internal systems.
+    metadata: {cwe: CWE-918, title: Request to a variable URL}
+    patterns:
+      - pattern-either:
+          - pattern: requests.get($URL, ...)
+          - pattern: requests.post($URL, ...)
+          - pattern: requests.head($URL, ...)
+      - pattern-not: requests.$M("...", ...)

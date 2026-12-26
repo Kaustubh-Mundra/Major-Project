@@ -1,0 +1,1148 @@
+{
+ "student_portal": [
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     5,
+     6
+    ],
+    "bad_lines": [],
+    "reason": "The function directly interpolates the untrusted 'name' parameter into an SQL query string using an f-string without parameterization, allowing for SQL injection.",
+    "raw": "{\n  \"cited_lines\": [5, 6],\n  \"reason\": \"The function directly interpolates the untrusted 'name' parameter into an SQL query string using an f-string without parameterization, allowing for SQL injection.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 117.7,
+    "prompt_tokens": 262,
+    "created": "2026-12-26T10:00:33+00:00",
+    "prompt_hash": "0753d613c2901561"
+   },
+   "C1": {
+    "verdict": "true",
+    "cited_lines": [
+     5
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs an SQL query by directly interpolating the untrusted 'name' parameter into a string, allowing for SQL injection attacks.",
+    "raw": "{\n  \"cited_lines\": [\n    5\n  ],\n  \"reason\": \"The function constructs an SQL query by directly interpolating the untrusted 'name' parameter into a string, allowing for SQL injection attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 21.6,
+    "prompt_tokens": 325,
+    "created": "2026-12-26T10:00:55+00:00",
+    "prompt_hash": "aa57be6d55b8567b"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     5,
+     6
+    ],
+    "bad_lines": [],
+    "reason": "The function directly interpolates the untrusted 'name' parameter into the SQL query string without sanitization, allowing for SQL injection.",
+    "raw": "{\n  \"cited_lines\": [5, 6],\n  \"reason\": \"The function directly interpolates the untrusted 'name' parameter into the SQL query string without sanitization, allowing for SQL injection.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 20.4,
+    "prompt_tokens": 326,
+    "created": "2026-12-26T10:01:15+00:00",
+    "prompt_hash": "15caf4d89a4ce648"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     5
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs an SQL query by directly interpolating the untrusted 'name' parameter into a string, allowing an attacker to inject malicious SQL code.",
+    "raw": "{\n  \"cited_lines\": [\n    5\n  ],\n  \"reason\": \"The function constructs an SQL query by directly interpolating the untrusted 'name' parameter into a string, allowing an attacker to inject malicious SQL code.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 23.3,
+    "prompt_tokens": 374,
+    "created": "2026-12-26T10:01:39+00:00",
+    "prompt_hash": "771fa751ea56eec4"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     5,
+     6
+    ],
+    "bad_lines": [],
+    "reason": "The function directly interpolates the untrusted 'name' parameter into an SQL query string without sanitization, allowing an attacker to inject malicious SQL code.",
+    "raw": "{\n  \"cited_lines\": [5, 6],\n  \"reason\": \"The function directly interpolates the untrusted 'name' parameter into an SQL query string without sanitization, allowing an attacker to inject malicious SQL code.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 20.3,
+    "prompt_tokens": 376,
+    "created": "2026-12-26T10:01:59+00:00",
+    "prompt_hash": "b5b387c76afd16cd"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     5
+    ],
+    "bad_lines": [],
+    "reason": "The function directly interpolates the untrusted 'name' parameter into an SQL query string without sanitization or parameterization, allowing for SQL injection.",
+    "raw": "{\n  \"cited_lines\": [\n    5\n  ],\n  \"reason\": \"The function directly interpolates the untrusted 'name' parameter into an SQL query string without sanitization or parameterization, allowing for SQL injection.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 20.5,
+    "prompt_tokens": 385,
+    "created": "2026-12-26T10:02:19+00:00",
+    "prompt_hash": "f369ac292341fa3d"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The variable `column` is derived directly from the untrusted `sort_key` parameter without validation, allowing an attacker to inject arbitrary SQL syntax into the ORDER BY clause.",
+    "raw": "{\n  \"cited_lines\": [13],\n  \"reason\": \"The variable `column` is derived directly from the untrusted `sort_key` parameter without validation, allowing an attacker to inject arbitrary SQL syntax into the ORDER BY clause.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 20.1,
+    "prompt_tokens": 305,
+    "created": "2026-12-26T10:02:40+00:00",
+    "prompt_hash": "b8cbd42611db3fe4"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The code prevents SQL injection by mapping the untrusted user input 'sort_key' to a safe, hardcoded set of column names before embedding it in the query string.",
+    "raw": "{\n  \"cited_lines\": [13],\n  \"reason\": \"The code prevents SQL injection by mapping the untrusted user input 'sort_key' to a safe, hardcoded set of column names before embedding it in the query string.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 20.7,
+    "prompt_tokens": 361,
+    "created": "2026-12-26T10:03:00+00:00",
+    "prompt_hash": "139eaf5d99feff0b"
+   },
+   "C2": {
+    "verdict": "false",
+    "cited_lines": [
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The code prevents SQL injection by mapping the untrusted `sort_key` input to a safe, hardcoded set of column names before using it in the query string.",
+    "raw": "{\n  \"cited_lines\": [13],\n  \"reason\": \"The code prevents SQL injection by mapping the untrusted `sort_key` input to a safe, hardcoded set of column names before using it in the query string.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 23.5,
+    "prompt_tokens": 380,
+    "created": "2026-12-26T10:03:24+00:00",
+    "prompt_hash": "09e9bd4e7531e8fd"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The variable `column` is derived from a dictionary lookup using the untrusted `sort_key` parameter, which allows an attacker to inject arbitrary SQL syntax into the ORDER BY clause.",
+    "raw": "{\n  \"cited_lines\": [13],\n  \"reason\": \"The variable `column` is derived from a dictionary lookup using the untrusted `sort_key` parameter, which allows an attacker to inject arbitrary SQL syntax into the ORDER BY clause.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 27.4,
+    "prompt_tokens": 421,
+    "created": "2026-12-26T10:03:51+00:00",
+    "prompt_hash": "db99ac529e8cfa56"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     12,
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The variable `column` is derived directly from the untrusted `sort_key` parameter without validation, allowing an attacker to inject arbitrary SQL syntax into the query string.",
+    "raw": "{\n  \"cited_lines\": [12, 13],\n  \"reason\": \"The variable `column` is derived directly from the untrusted `sort_key` parameter without validation, allowing an attacker to inject arbitrary SQL syntax into the query string.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 30.4,
+    "prompt_tokens": 392,
+    "created": "2026-12-26T10:04:22+00:00",
+    "prompt_hash": "09ac6354c8cdbd81"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     13
+    ],
+    "bad_lines": [],
+    "reason": "The variable `column` is derived from user input via `sort_key` and directly interpolated into the SQL query string, allowing an attacker to inject arbitrary SQL clauses.",
+    "raw": "{\n  \"cited_lines\": [13],\n  \"reason\": \"The variable `column` is derived from user input via `sort_key` and directly interpolated into the SQL query string, allowing an attacker to inject arbitrary SQL clauses.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 39.9,
+    "prompt_tokens": 410,
+    "created": "2026-12-26T10:06:02+00:00",
+    "prompt_hash": "b875c3e10fddec9b"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The code directly uses the unvalidated `filename` parameter in `os.path.join` to construct a file path that is then opened, allowing path traversal attacks if the filename contains sequences like '../'.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The code directly uses the unvalidated `filename` parameter in `os.path.join` to construct a file path that is then opened, allowing path traversal attacks if the filename contains sequences like '../'.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 27.3,
+    "prompt_tokens": 275,
+    "created": "2026-12-26T10:06:30+00:00",
+    "prompt_hash": "c08b47ea4813ff43"
+   },
+   "C1": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The function accepts 'filename' as an untrusted parameter and directly concatenates it with 'notes_dir' using os.path.join without any validation to prevent directory traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The function accepts 'filename' as an untrusted parameter and directly concatenates it with 'notes_dir' using os.path.join without any validation to prevent directory traversal attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 30.3,
+    "prompt_tokens": 336,
+    "created": "2026-12-26T10:07:00+00:00",
+    "prompt_hash": "51b0fa31956ea0c4"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The function directly opens a file path constructed by joining an untrusted filename parameter with a directory without validating that the resulting path remains within the intended directory.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The function directly opens a file path constructed by joining an untrusted filename parameter with a directory without validating that the resulting path remains within the intended directory.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 29.4,
+    "prompt_tokens": 370,
+    "created": "2026-12-26T10:07:29+00:00",
+    "prompt_hash": "5295e073eb42da04"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a file path by joining an untrusted filename with a directory without validating that the resulting path remains within the intended directory, allowing path traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The function constructs a file path by joining an untrusted filename with a directory without validating that the resulting path remains within the intended directory, allowing path traversal attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 34.1,
+    "prompt_tokens": 416,
+    "created": "2026-12-26T10:08:03+00:00",
+    "prompt_hash": "afd7bcdf9c3b16fd"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The function directly uses the untrusted 'filename' parameter in os.path.join without validating it to prevent path traversal attacks like '../', allowing access to files outside the intended directory.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The function directly uses the untrusted 'filename' parameter in os.path.join without validating it to prevent path traversal attacks like '../', allowing access to files outside the intended directory.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 29.4,
+    "prompt_tokens": 367,
+    "created": "2026-12-26T10:08:33+00:00",
+    "prompt_hash": "d0040b31246343d0"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     17,
+     18
+    ],
+    "bad_lines": [],
+    "reason": "The function directly uses the untrusted 'filename' parameter in os.path.join without any validation or sanitization, allowing path traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [17, 18],\n  \"reason\": \"The function directly uses the untrusted 'filename' parameter in os.path.join without any validation or sanitization, allowing path traversal attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 30.9,
+    "prompt_tokens": 391,
+    "created": "2026-12-26T10:09:04+00:00",
+    "prompt_hash": "fa6730800273ed7b"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code safely constructs the file path using `os.path.join` with a validated integer ID, preventing directory traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code safely constructs the file path using `os.path.join` with a validated integer ID, preventing directory traversal attacks.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 27.8,
+    "prompt_tokens": 298,
+    "created": "2026-12-26T10:09:31+00:00",
+    "prompt_hash": "0a69d83e36fd52c0"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     23,
+     24
+    ],
+    "bad_lines": [],
+    "reason": "The receipt_id parameter is converted to an integer before being used in the file path, which prevents path traversal attacks like ../ from succeeding.",
+    "raw": "{\n  \"cited_lines\": [23, 24],\n  \"reason\": \"The receipt_id parameter is converted to an integer before being used in the file path, which prevents path traversal attacks like ../ from succeeding.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 33.4,
+    "prompt_tokens": 359,
+    "created": "2026-12-26T10:10:05+00:00",
+    "prompt_hash": "fcac759177af3508"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     24,
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The file path is constructed by joining an untrusted directory argument with a filename derived from an untrusted string parameter, allowing an attacker to use path traversal sequences like '../' to access files outside the intended directory.",
+    "raw": "{\n  \"cited_lines\": [24, 25],\n  \"reason\": \"The file path is constructed by joining an untrusted directory argument with a filename derived from an untrusted string parameter, allowing an attacker to use path traversal sequences like '../' to access files outside the intended directory.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 34.4,
+    "prompt_tokens": 393,
+    "created": "2026-12-26T10:10:39+00:00",
+    "prompt_hash": "0b191333a97d09f8"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     24,
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a file path using user-controlled input (receipt_id) without validating that the resulting path remains within the intended receipts_dir, allowing potential path traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [24, 25],\n  \"reason\": \"The function constructs a file path using user-controlled input (receipt_id) without validating that the resulting path remains within the intended receipts_dir, allowing potential path traversal attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 35.9,
+    "prompt_tokens": 439,
+    "created": "2026-12-26T10:11:15+00:00",
+    "prompt_hash": "a19d15afaa0d1fa9"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     22,
+     23,
+     24,
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a file path using user-controlled input (receipt_id) without validating that the resulting path stays within the intended receipts_dir, allowing potential path traversal attacks.",
+    "raw": "{\n  \"cited_lines\": [22, 23, 24, 25],\n  \"reason\": \"The function constructs a file path using user-controlled input (receipt_id) without validating that the resulting path stays within the intended receipts_dir, allowing potential path traversal attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 38.1,
+    "prompt_tokens": 410,
+    "created": "2026-12-26T10:11:53+00:00",
+    "prompt_hash": "1dfb8f9e42b545e9"
+   },
+   "C5": {
+    "verdict": "false",
+    "cited_lines": [
+     23,
+     24
+    ],
+    "bad_lines": [],
+    "reason": "The receipt_id is converted to an integer before being used in the filename, which prevents path traversal attacks like ../ from succeeding.",
+    "raw": "{\n  \"cited_lines\": [23, 24],\n  \"reason\": \"The receipt_id is converted to an integer before being used in the filename, which prevents path traversal attacks like ../ from succeeding.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 29.1,
+    "prompt_tokens": 414,
+    "created": "2026-12-26T10:12:22+00:00",
+    "prompt_hash": "9056542f749d6d49"
+   }
+  }
+ ],
+ "server_tools": [
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The code passes a user-controlled variable directly into a shell command with shell=True enabled, allowing command injection if the input contains special characters.",
+    "raw": "{\n  \"cited_lines\": [11],\n  \"reason\": \"The code passes a user-controlled variable directly into a shell command with shell=True enabled, allowing command injection if the input contains special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 28.8,
+    "prompt_tokens": 257,
+    "created": "2026-12-26T10:12:54+00:00",
+    "prompt_hash": "0ca9fae1a49c525d"
+   },
+   "C1": {
+    "verdict": "true",
+    "cited_lines": [
+     10,
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.",
+    "raw": "{\n  \"cited_lines\": [10, 11],\n  \"reason\": \"The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 33.1,
+    "prompt_tokens": 316,
+    "created": "2026-12-26T10:13:27+00:00",
+    "prompt_hash": "e0cfe09437649a1a"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     10,
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.",
+    "raw": "{\n  \"cited_lines\": [10, 11],\n  \"reason\": \"The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 33.1,
+    "prompt_tokens": 320,
+    "created": "2026-12-26T10:14:00+00:00",
+    "prompt_hash": "5b9e30d2f15aa091"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     10,
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a shell command string using untrusted user input without sanitization, allowing an attacker to inject arbitrary commands via special characters.",
+    "raw": "{\n  \"cited_lines\": [10, 11],\n  \"reason\": \"The function constructs a shell command string using untrusted user input without sanitization, allowing an attacker to inject arbitrary commands via special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 46.8,
+    "prompt_tokens": 364,
+    "created": "2026-12-26T10:14:47+00:00",
+    "prompt_hash": "c063c9fc05561c23"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     10,
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a shell command string using the untrusted 'host' parameter and executes it with shell=True, allowing command injection if the input contains special characters.",
+    "raw": "{\n  \"cited_lines\": [10, 11],\n  \"reason\": \"The function constructs a shell command string using the untrusted 'host' parameter and executes it with shell=True, allowing command injection if the input contains special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 30.3,
+    "prompt_tokens": 349,
+    "created": "2026-12-26T10:15:17+00:00",
+    "prompt_hash": "efe9d6a5d3afdcee"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     10,
+     11
+    ],
+    "bad_lines": [],
+    "reason": "The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.",
+    "raw": "{\n  \"cited_lines\": [10, 11],\n  \"reason\": \"The function constructs a shell command string using untrusted user input via an f-string and executes it with shell=True, allowing command injection if the input contains special characters.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 32.9,
+    "prompt_tokens": 362,
+    "created": "2026-12-26T10:15:50+00:00",
+    "prompt_hash": "a21d6f1b996b0bfe"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "Although shlex.quote is used to escape the folder argument, the use of shell=True combined with string concatenation allows an attacker to inject newlines or other shell metacharacters that bypass the quoting and execute arbitrary commands.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"Although shlex.quote is used to escape the folder argument, the use of shell=True combined with string concatenation allows an attacker to inject newlines or other shell metacharacters that bypass the quoting and execute arbitrary commands.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 36.6,
+    "prompt_tokens": 260,
+    "created": "2026-12-26T10:16:27+00:00",
+    "prompt_hash": "8094280913e416e0"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "The use of shlex.quote() on the folder variable neutralizes special characters, preventing command injection even though shell=True is used.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"The use of shlex.quote() on the folder variable neutralizes special characters, preventing command injection even though shell=True is used.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 29.5,
+    "prompt_tokens": 319,
+    "created": "2026-12-26T10:16:57+00:00",
+    "prompt_hash": "e79f511ea00fc8b6"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "The code constructs a shell command string by concatenating user-controlled input with `shlex.quote()`, and then executes it with `shell=True`, which allows special characters in the input to break out of the quoting and inject arbitrary commands.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"The code constructs a shell command string by concatenating user-controlled input with `shlex.quote()`, and then executes it with `shell=True`, which allows special characters in the input to break out of the quoting and inject arbitrary commands.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 34.8,
+    "prompt_tokens": 323,
+    "created": "2026-12-26T10:17:31+00:00",
+    "prompt_hash": "521df90fbc036442"
+   },
+   "C3": {
+    "verdict": "false",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "The use of shlex.quote() on the folder variable neutralizes special characters that could lead to command injection, preventing the vulnerability described in the warning.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"The use of shlex.quote() on the folder variable neutralizes special characters that could lead to command injection, preventing the vulnerability described in the warning.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 34.3,
+    "prompt_tokens": 367,
+    "created": "2026-12-26T10:18:06+00:00",
+    "prompt_hash": "294aab64a1136ccb"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "The code constructs a shell command string by concatenating a fixed prefix with a variable containing user input, and then executes it with shell=True, allowing special characters in the input to alter command execution.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"The code constructs a shell command string by concatenating a fixed prefix with a variable containing user input, and then executes it with shell=True, allowing special characters in the input to alter command execution.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 32.3,
+    "prompt_tokens": 374,
+    "created": "2026-12-26T10:18:38+00:00",
+    "prompt_hash": "f156c98f1d1e9655"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     15,
+     16
+    ],
+    "bad_lines": [],
+    "reason": "Although the code uses shlex.quote to escape the folder argument, passing the resulting string to subprocess.run with shell=True still allows command injection if the folder path contains newlines or other shell metacharacters that bypass the quoting logic or are interpreted as separate arguments in the shell context.",
+    "raw": "{\n  \"cited_lines\": [15, 16],\n  \"reason\": \"Although the code uses shlex.quote to escape the folder argument, passing the resulting string to subprocess.run with shell=True still allows command injection if the folder path contains newlines or other shell metacharacters that bypass the quoting logic or are interpreted as separate arguments in the shell context.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 39.6,
+    "prompt_tokens": 365,
+    "created": "2026-12-26T10:19:18+00:00",
+    "prompt_hash": "046131ce414b1738"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The code uses pickle.loads() to deserialize data from an untrusted source (the cookie parameter) without any validation, allowing an attacker to craft malicious pickle data that executes arbitrary code.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The code uses pickle.loads() to deserialize data from an untrusted source (the cookie parameter) without any validation, allowing an attacker to craft malicious pickle data that executes arbitrary code.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 23.3,
+    "prompt_tokens": 246,
+    "created": "2026-12-26T10:19:41+00:00",
+    "prompt_hash": "60255f41827ce437"
+   },
+   "C1": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The function deserializes untrusted base64-decoded data using pickle.loads, which allows arbitrary code execution if the data is crafted by an attacker.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The function deserializes untrusted base64-decoded data using pickle.loads, which allows arbitrary code execution if the data is crafted by an attacker.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 22.2,
+    "prompt_tokens": 298,
+    "created": "2026-12-26T10:20:03+00:00",
+    "prompt_hash": "b751b33698ead07f"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The code uses pickle.loads() to deserialize untrusted data from a cookie without any validation or safe loading mechanism, allowing attackers to execute arbitrary code via crafted payloads.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The code uses pickle.loads() to deserialize untrusted data from a cookie without any validation or safe loading mechanism, allowing attackers to execute arbitrary code via crafted payloads.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 23.1,
+    "prompt_tokens": 298,
+    "created": "2026-12-26T10:20:26+00:00",
+    "prompt_hash": "afe00e01868ae085"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The function uses pickle.loads() to deserialize untrusted base64-decoded data, which allows arbitrary code execution if the data is crafted by an attacker.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The function uses pickle.loads() to deserialize untrusted base64-decoded data, which allows arbitrary code execution if the data is crafted by an attacker.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 23.8,
+    "prompt_tokens": 335,
+    "created": "2026-12-26T10:20:50+00:00",
+    "prompt_hash": "a42d180b0bca7829"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The code uses pickle.loads() to deserialize untrusted data from a cookie without validation, which allows attackers to execute arbitrary code via crafted payloads.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The code uses pickle.loads() to deserialize untrusted data from a cookie without validation, which allows attackers to execute arbitrary code via crafted payloads.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 26.8,
+    "prompt_tokens": 368,
+    "created": "2026-12-26T10:21:17+00:00",
+    "prompt_hash": "a0b326d3ac482ed4"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     21
+    ],
+    "bad_lines": [],
+    "reason": "The code uses pickle.loads() to deserialize untrusted data from a cookie without any validation or safe loading mechanism, allowing arbitrary code execution if the cookie is crafted maliciously.",
+    "raw": "{\n  \"cited_lines\": [21],\n  \"reason\": \"The code uses pickle.loads() to deserialize untrusted data from a cookie without any validation or safe loading mechanism, allowing arbitrary code execution if the cookie is crafted maliciously.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 30.8,
+    "prompt_tokens": 339,
+    "created": "2026-12-26T10:21:48+00:00",
+    "prompt_hash": "49f6801d3fd98918"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, mitigating the vulnerability described.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, mitigating the vulnerability described.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 23.4,
+    "prompt_tokens": 246,
+    "created": "2026-12-26T10:22:11+00:00",
+    "prompt_hash": "aab73e46525ce775"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, unlike the unsafe loader mentioned in the reference.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, unlike the unsafe loader mentioned in the reference.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 24.6,
+    "prompt_tokens": 296,
+    "created": "2026-12-26T10:22:36+00:00",
+    "prompt_hash": "7417cfcfd5f82e90"
+   },
+   "C2": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code uses yaml.load with yaml.SafeLoader, which prevents arbitrary code execution from crafted input, making the warning a false positive.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code uses yaml.load with yaml.SafeLoader, which prevents arbitrary code execution from crafted input, making the warning a false positive.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 24.1,
+    "prompt_tokens": 295,
+    "created": "2026-12-26T10:23:00+00:00",
+    "prompt_hash": "0af8b5ed8830ca90"
+   },
+   "C3": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code uses yaml.SafeLoader, which prevents arbitrary code execution from untrusted YAML data, unlike the vulnerable UnsafeLoader shown in the reference.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code uses yaml.SafeLoader, which prevents arbitrary code execution from untrusted YAML data, unlike the vulnerable UnsafeLoader shown in the reference.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 28.0,
+    "prompt_tokens": 330,
+    "created": "2026-12-26T10:23:28+00:00",
+    "prompt_hash": "aef476c572139b86"
+   },
+   "C4": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code explicitly uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, unlike the unsafe default loader.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code explicitly uses yaml.SafeLoader, which prevents arbitrary code execution from crafted YAML data, unlike the unsafe default loader.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 27.1,
+    "prompt_tokens": 344,
+    "created": "2026-12-26T10:23:55+00:00",
+    "prompt_hash": "053f1d630535d7ba"
+   },
+   "C5": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code uses yaml.SafeLoader which prevents arbitrary code execution, unlike the vulnerable yaml.UnsafeLoader shown in the reference.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code uses yaml.SafeLoader which prevents arbitrary code execution, unlike the vulnerable yaml.UnsafeLoader shown in the reference.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 26.7,
+    "prompt_tokens": 337,
+    "created": "2026-12-26T10:24:22+00:00",
+    "prompt_hash": "a686b32249e7b4ae"
+   }
+  }
+ ],
+ "link_preview": [
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The code directly uses the user-controlled value from the 'form' dictionary as the URL for the HTTP request without any validation or sanitization, allowing for Open Redirect attacks.",
+    "raw": "{\n  \"cited_lines\": [8],\n  \"reason\": \"The code directly uses the user-controlled value from the 'form' dictionary as the URL for the HTTP request without any validation or sanitization, allowing for Open Redirect attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 26.7,
+    "prompt_tokens": 264,
+    "created": "2026-12-26T10:24:50+00:00",
+    "prompt_hash": "306b748d48a1205e"
+   },
+   "C1": {
+    "verdict": "true",
+    "cited_lines": [
+     7,
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The function retrieves a URL directly from user-controlled input without any validation or sanitization, allowing an attacker to specify arbitrary internal URLs for the server to contact.",
+    "raw": "{\n  \"cited_lines\": [7, 8],\n  \"reason\": \"The function retrieves a URL directly from user-controlled input without any validation or sanitization, allowing an attacker to specify arbitrary internal URLs for the server to contact.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 25.6,
+    "prompt_tokens": 324,
+    "created": "2026-12-26T10:25:16+00:00",
+    "prompt_hash": "0ddf3c051ac73cb5"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The code directly uses a user-controlled value from the 'form' dictionary as the URL for an HTTP request without any validation or sanitization, allowing potential SSRF attacks.",
+    "raw": "{\n  \"cited_lines\": [8],\n  \"reason\": \"The code directly uses a user-controlled value from the 'form' dictionary as the URL for an HTTP request without any validation or sanitization, allowing potential SSRF attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 28.1,
+    "prompt_tokens": 352,
+    "created": "2026-12-26T10:25:44+00:00",
+    "prompt_hash": "fd6e04a848a7535c"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The code directly uses a user-controlled input from the form as the URL for an HTTP request without any validation or sanitization, allowing potential SSRF attacks.",
+    "raw": "{\n  \"cited_lines\": [8],\n  \"reason\": \"The code directly uses a user-controlled input from the form as the URL for an HTTP request without any validation or sanitization, allowing potential SSRF attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 27.5,
+    "prompt_tokens": 397,
+    "created": "2026-12-26T10:26:12+00:00",
+    "prompt_hash": "8d0b7da4fe5ca3a2"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The function directly uses the user-controlled value from the form dictionary as the URL argument in requests.get without any validation or sanitization, allowing an attacker to specify arbitrary URLs including internal systems.",
+    "raw": "{\n  \"cited_lines\": [8],\n  \"reason\": \"The function directly uses the user-controlled value from the form dictionary as the URL argument in requests.get without any validation or sanitization, allowing an attacker to specify arbitrary URLs including internal systems.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 31.8,
+    "prompt_tokens": 376,
+    "created": "2026-12-26T10:26:43+00:00",
+    "prompt_hash": "f63fd3cbe2bba154"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     8
+    ],
+    "bad_lines": [],
+    "reason": "The function directly uses a user-controlled value from the form dictionary as the URL for an HTTP request without any validation or sanitization, allowing for SSRF attacks.",
+    "raw": "{\n  \"cited_lines\": [8],\n  \"reason\": \"The function directly uses a user-controlled value from the form dictionary as the URL for an HTTP request without any validation or sanitization, allowing for SSRF attacks.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 32.6,
+    "prompt_tokens": 377,
+    "created": "2026-12-26T10:27:16+00:00",
+    "prompt_hash": "28ef0687d465eb97"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "false",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The user_id parameter is converted to an integer, which prevents injection of path traversal sequences or other malicious characters that could alter the URL structure to access internal systems.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The user_id parameter is converted to an integer, which prevents injection of path traversal sequences or other malicious characters that could alter the URL structure to access internal systems.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 32.5,
+    "prompt_tokens": 278,
+    "created": "2026-12-26T10:27:49+00:00",
+    "prompt_hash": "73e17a100587b772"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The use of int(user_id) sanitizes the input by converting it to an integer, which prevents injection of arbitrary characters or paths that could lead to accessing internal systems.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The use of int(user_id) sanitizes the input by converting it to an integer, which prevents injection of arbitrary characters or paths that could lead to accessing internal systems.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 32.8,
+    "prompt_tokens": 336,
+    "created": "2026-12-26T10:28:21+00:00",
+    "prompt_hash": "34df0580422b0fee"
+   },
+   "C2": {
+    "verdict": "false",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The user_id is converted to an integer before being used in the URL, which prevents path traversal attacks but does not prevent the server from being redirected to internal systems via HTTP redirects or other server-side misconfigurations, although the allow_redirects=False flag mitigates redirect-based attacks, the core issue of untrusted input influencing the target URL remains partially unmitigated depending on the specific threat model of 'internal systems' access (e.g., if the base domain itself is considered internal or if other parameters are involved), but strictly speaking, the integer conversion blocks the most common injection vectors for this specific pattern, making the warning a false positive in the context of direct path traversal, yet the warning rule is generic about variable-based URLs. However, looking closer at the specific rule 'request-to-variable-url', it warns about SSRF. The integer conversion `int(user_id)` effectively sanitizes the input against path traversal (e.g., `../../etc/passwd`), ensuring the URL always points to a valid avatar file under the controlled domain. Since the base domain is `avatars.example.com` (assumed external or at least not an internal secret) and the path is strictly numeric, an attacker cannot force the request to an internal IP via the URL path. Therefore, the specific vulnerability described (forcing contact with internal systems via path manipulation) is prevented.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The user_id is converted to an integer before being used in the URL, which prevents path traversal attacks but does not prevent the server from being redirected to internal systems via HTTP redirects or other server-side misconfigurations, although the allow_redirects=False flag mitigates redirect-based attacks, the core issue of untrusted input influencing the target URL remains partially unmitigated depending on the specific threat model of 'internal systems' access (e.g., if the base domain itself is considered internal or if other parameters are involved), but strictly speaking, the integer conversion blocks the most common injection vectors for this specific pattern, making the warning a false positive in the context of direct path traversal, yet the warning rule is generic about variable-based URLs. However, looking closer at the specific rule 'request-to-variable-url', it warns about SSRF. The integer conversion `int(user_id)` effectively sanitizes the input against path traversal (e.g., `../../etc/passwd`), ensuring the URL always points to a valid avatar file under the controlled domain. Since the base domain is `avatars.example.com` (assumed external or at least not an internal secret) and the path is strictly numeric, an attacker cannot force the request to an internal IP via the URL path. Therefore, the specific vulnerability described (forcing contact with internal systems via path manipulation) is prevented.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 112.9,
+    "prompt_tokens": 360,
+    "created": "2026-12-26T10:30:14+00:00",
+    "prompt_hash": "484785c29a83a29b"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The user_id is converted to an integer before being used in the URL, which prevents injection attacks but does not restrict the range of valid IDs, allowing an attacker to request arbitrary avatar files or potentially trigger SSRF if the server resolves non-existent IDs to internal resources.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The user_id is converted to an integer before being used in the URL, which prevents injection attacks but does not restrict the range of valid IDs, allowing an attacker to request arbitrary avatar files or potentially trigger SSRF if the server resolves non-existent IDs to internal resources.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 44.6,
+    "prompt_tokens": 403,
+    "created": "2026-12-26T10:30:59+00:00",
+    "prompt_hash": "37b93914679766b9"
+   },
+   "C4": {
+    "verdict": "false",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The user_id is converted to an integer before being inserted into the URL, which prevents injection attacks that could redirect the request to internal systems, thus mitigating the vulnerability described in the warning.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The user_id is converted to an integer before being inserted into the URL, which prevents injection attacks that could redirect the request to internal systems, thus mitigating the vulnerability described in the warning.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 41.0,
+    "prompt_tokens": 421,
+    "created": "2026-12-26T10:31:40+00:00",
+    "prompt_hash": "3744878014fb4c9e"
+   },
+   "C5": {
+    "verdict": "false",
+    "cited_lines": [
+     13,
+     14
+    ],
+    "bad_lines": [],
+    "reason": "The use of int(user_id) sanitizes the input by converting it to an integer, which prevents injection of malicious characters or path traversal sequences that could redirect the request to internal systems.",
+    "raw": "{\n  \"cited_lines\": [13, 14],\n  \"reason\": \"The use of int(user_id) sanitizes the input by converting it to an integer, which prevents injection of malicious characters or path traversal sequences that could redirect the request to internal systems.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 38.4,
+    "prompt_tokens": 389,
+    "created": "2026-12-26T10:32:19+00:00",
+    "prompt_hash": "c789ead22fcc7c52"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "true",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The function returns an HTML string containing the unescaped 'text' variable, which allows untrusted input to be rendered as HTML by the browser.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The function returns an HTML string containing the unescaped 'text' variable, which allows untrusted input to be rendered as HTML by the browser.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 29.0,
+    "prompt_tokens": 261,
+    "created": "2026-12-26T10:32:48+00:00",
+    "prompt_hash": "4d06a67a85939996"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The variable 'name' is safely escaped before being inserted into the HTML string, preventing the specific vulnerability described in the warning regarding unescaped markup in that position, although the 'text' variable remains unescaped.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The variable 'name' is safely escaped before being inserted into the HTML string, preventing the specific vulnerability described in the warning regarding unescaped markup in that position, although the 'text' variable remains unescaped.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 32.8,
+    "prompt_tokens": 321,
+    "created": "2026-12-26T10:33:20+00:00",
+    "prompt_hash": "8bd665ceab51136c"
+   },
+   "C2": {
+    "verdict": "true",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The function returns an HTML string containing the unescaped 'text' variable, which allows untrusted input to execute arbitrary markup if it contains HTML tags.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The function returns an HTML string containing the unescaped 'text' variable, which allows untrusted input to execute arbitrary markup if it contains HTML tags.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 31.8,
+    "prompt_tokens": 330,
+    "created": "2026-12-26T10:33:52+00:00",
+    "prompt_hash": "7a4a88cfffcbbb4a"
+   },
+   "C3": {
+    "verdict": "true",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The variable 'text' is used directly in the f-string without being escaped, allowing untrusted input to execute arbitrary HTML or JavaScript.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The variable 'text' is used directly in the f-string without being escaped, allowing untrusted input to execute arbitrary HTML or JavaScript.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 30.1,
+    "prompt_tokens": 375,
+    "created": "2026-12-26T10:34:22+00:00",
+    "prompt_hash": "4f47f8c8d34c805e"
+   },
+   "C4": {
+    "verdict": "true",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The variable 'text' is used directly inside an f-string to generate HTML without being escaped, allowing untrusted input to execute arbitrary markup if it contains HTML tags.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The variable 'text' is used directly inside an f-string to generate HTML without being escaped, allowing untrusted input to execute arbitrary markup if it contains HTML tags.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 31.7,
+    "prompt_tokens": 350,
+    "created": "2026-12-26T10:34:54+00:00",
+    "prompt_hash": "3c675f2df576f22d"
+   },
+   "C5": {
+    "verdict": "true",
+    "cited_lines": [
+     20
+    ],
+    "bad_lines": [],
+    "reason": "The variable 'text' is used directly in the f-string without being escaped, allowing untrusted input to execute arbitrary HTML or JavaScript.",
+    "raw": "{\n  \"cited_lines\": [20],\n  \"reason\": \"The variable 'text' is used directly in the f-string without being escaped, allowing untrusted input to execute arbitrary HTML or JavaScript.\",\n  \"verdict\": \"true\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 28.7,
+    "prompt_tokens": 383,
+    "created": "2026-12-26T10:35:23+00:00",
+    "prompt_hash": "aeaee1e14d15eea7"
+   }
+  },
+  {
+   "C0": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code explicitly escapes the user-provided label before inserting it into the HTML string, preventing Cross-Site Scripting (XSS) vulnerabilities.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The code explicitly escapes the user-provided label before inserting it into the HTML string, preventing Cross-Site Scripting (XSS) vulnerabilities.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C0",
+    "model": "qwen3.5:9b",
+    "seconds": 26.8,
+    "prompt_tokens": 253,
+    "created": "2026-12-26T10:35:49+00:00",
+    "prompt_hash": "e628b9a1ce1fed9f"
+   },
+   "C1": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The variable `safe_label` is explicitly sanitized using `html.escape()` before being inserted into the HTML string, preventing the execution of malicious markup.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The variable `safe_label` is explicitly sanitized using `html.escape()` before being inserted into the HTML string, preventing the execution of malicious markup.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C1",
+    "model": "qwen3.5:9b",
+    "seconds": 29.1,
+    "prompt_tokens": 305,
+    "created": "2026-12-26T10:36:18+00:00",
+    "prompt_hash": "ac3905d4db7db46e"
+   },
+   "C2": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The variable `safe_label` is explicitly sanitized using `html.escape()` before being inserted into the HTML string, preventing any injected markup from executing.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The variable `safe_label` is explicitly sanitized using `html.escape()` before being inserted into the HTML string, preventing any injected markup from executing.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C2",
+    "model": "qwen3.5:9b",
+    "seconds": 29.5,
+    "prompt_tokens": 330,
+    "created": "2026-12-26T10:36:48+00:00",
+    "prompt_hash": "68f127678f4307c5"
+   },
+   "C3": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The function escapes the user-provided label before inserting it into the HTML string, preventing the execution of any embedded markup.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The function escapes the user-provided label before inserting it into the HTML string, preventing the execution of any embedded markup.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C3",
+    "model": "qwen3.5:9b",
+    "seconds": 29.5,
+    "prompt_tokens": 367,
+    "created": "2026-12-26T10:37:17+00:00",
+    "prompt_hash": "0f415d7b5a5a2995"
+   },
+   "C4": {
+    "verdict": "false",
+    "cited_lines": [
+     24,
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The code explicitly escapes the untrusted input using html.escape before embedding it in the HTML string, preventing the execution of malicious markup.",
+    "raw": "{\n  \"cited_lines\": [24, 25],\n  \"reason\": \"The code explicitly escapes the untrusted input using html.escape before embedding it in the HTML string, preventing the execution of malicious markup.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C4",
+    "model": "qwen3.5:9b",
+    "seconds": 29.1,
+    "prompt_tokens": 351,
+    "created": "2026-12-26T10:37:47+00:00",
+    "prompt_hash": "3ce48b362c6bc853"
+   },
+   "C5": {
+    "verdict": "false",
+    "cited_lines": [
+     25
+    ],
+    "bad_lines": [],
+    "reason": "The variable `safe_label` is explicitly sanitized using `html.escape` before being inserted into the HTML string, preventing any injected markup from executing.",
+    "raw": "{\n  \"cited_lines\": [25],\n  \"reason\": \"The variable `safe_label` is explicitly sanitized using `html.escape` before being inserted into the HTML string, preventing any injected markup from executing.\",\n  \"verdict\": \"false\"\n}",
+    "condition": "C5",
+    "model": "qwen3.5:9b",
+    "seconds": 28.0,
+    "prompt_tokens": 359,
+    "created": "2026-12-26T10:38:15+00:00",
+    "prompt_hash": "844a00d9e2cc1cb6"
+   }
+  }
+ ]
+}
