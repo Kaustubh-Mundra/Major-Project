@@ -121,7 +121,7 @@ function answerBox(f) {
   const ask = live && el("button", {disabled: !!S.busy, onclick: () => run([S.cond])}, a && !a.recorded ? "Ask again" : "Ask the model");
   if (S.busy) return el("div.answer", {}, el("strong", {}, "Asking the model"), el("p", {}, S.busy));
   if (!a) return el("div.answer", {}, el("strong", {}, "No AI answer yet"),
-    el("p", {}, live ? "The model runs on this computer. An answer can take from a few seconds to a minute." : "Start Ollama to get an answer for this code."), ask);
+    el("p", {}, live ? "The model runs on this computer. The first answer can take a minute or two while it loads. Later ones are faster." : "Start Ollama to get an answer for this code."), ask);
   const intended = S.scan.sample && sampleOf()?.intended[f.function.name];
   return el("div.answer." + a.verdict, {},
     el("strong", {}, WORD[a.verdict]),

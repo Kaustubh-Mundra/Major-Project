@@ -50,7 +50,9 @@ def run_semgrep(program, code):
         ]
         # A temp folder per scan: on Windows, about 1 scan in 12 failed when
         # Semgrep's engine used the shared one.
-        env = {**os.environ, "PYTHONUTF8": "1", "TEMP": folder, "TMP": folder, "TMPDIR": folder}
+        env = {**os.environ, "PYTHONUTF8": "1", "TEMP": folder, "TMP": folder, "TMPDIR": folder,
+               # Scans running at once must not write the same settings file.
+               "SEMGREP_SETTINGS_FILE": str(Path(folder) / "settings.yml")}
         try:
             done = subprocess.run(command, stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8",
                                   errors="replace", timeout=config.SCAN_TIMEOUT, env=env, cwd=folder)

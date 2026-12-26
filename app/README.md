@@ -29,7 +29,7 @@ On Linux or macOS, run `sh start.sh`.
 
 1. Install [Ollama](https://ollama.com/download).
 2. Pull a model. The study plans to use `ollama pull qwen3.5:9b`. On a computer with little memory, a smaller one such as `ollama pull qwen3:4b` runs faster. Very small models tend to call every warning real.
-3. Reload the page and pick the model at the top.
+3. Reload the page and pick the model at the top. The first answer is slow while the model loads, so ask for one before a demo.
 
 Without Ollama, the sample programs show saved answers. These are real answers from a local model, marked with its name and date. They show how the app works and say nothing about how good the method is.
 

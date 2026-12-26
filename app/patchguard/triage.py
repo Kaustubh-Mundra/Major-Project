@@ -42,6 +42,7 @@ def run(finding, condition, model=None):
     messages = [{"role": "user", "content": prompt.build(finding, examples)}]
     body = {
         "model": model, "messages": messages, "stream": False, "think": False, "format": prompt.SCHEMA,
+        "keep_alive": "30m",  # loading the model again can take over a minute
         "truncate": False,  # an over-long prompt must fail, not be cut silently
         "options": {"temperature": config.TEMPERATURE, "seed": config.SEED,
                     "num_ctx": config.NUM_CTX, "num_predict": config.NUM_PREDICT},
