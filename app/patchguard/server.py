@@ -10,7 +10,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 
-from . import config, contexts, prompt, scanner, store, triage
+from . import config, contexts, prompt, scanner, store, study, triage
 
 app = FastAPI(title="PatchGuard", docs_url=None, redoc_url=None, openapi_url=None)
 # Stops another website from reaching the app through a look-alike host name.
@@ -64,6 +64,26 @@ def finding_or_404(scan_id, index):
 def need_phase_2():
     if config.PHASE < 2:
         raise HTTPException(404, "AI triage is part of phase 2. This server was started for phase 1.")
+
+
+def need_phase_3():
+    if config.PHASE < 3:
+        raise HTTPException(404, "The study page is part of phase 3. This server was started for an earlier phase.")
+
+
+@app.get("/api/study")
+def get_study():
+    need_phase_3()
+    return study.summary()
+
+
+@app.get("/api/study/warnings/{item_id}")
+def get_study_warning(item_id: str):
+    need_phase_3()
+    found = study.warning(item_id)
+    if found is None:
+        raise HTTPException(404, "That warning is not available.")
+    return found
 
 
 @app.get("/api/status")

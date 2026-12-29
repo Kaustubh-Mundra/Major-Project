@@ -84,7 +84,8 @@ function drawHeader() {
     select.onchange = () => S.model = select.value;
     $("engine").replaceChildren(select);
   }
-  $("notice").textContent = preview ? preview.notice
+  $("engine").hidden = S.phase === 3;
+  $("notice").textContent = S.phase === 3 ? "" : preview ? preview.notice
     : !S.status.semgrep ? "Semgrep is not installed. Run: pip install -r requirements.txt"
     : S.phase >= 2 && !models.length ? "Sample programs show saved answers from a real model run. To check your own code with AI, start Ollama and pull a model, then reload this page." : "";
 }
@@ -178,7 +179,102 @@ function drawDetail() {
   $("detail").replaceChildren(...kids);
 }
 
-function draw() { drawHeader(); drawCode(); drawList(); drawDetail(); }
+// ---- Phase 3: the study. Each part is either filled from a real file or drawn as an empty slot. ----
+const LABEL = {true: "Real problem", false: "False alarm", unclear: "Unclear", exposed: "Answer seen, left out"};
+const OUTCOME = {
+  SUPPORTED: "Matched pairs led to fewer unsafe dismissals than mismatched pairs in this setting.",
+  REVERSED: "Matched pairs led to more unsafe dismissals.",
+  FLOOR: "Dismissals were too rare to test for a 15-point drop.",
+  NOLARGE: "A drop of 15 points or more is unlikely here. Smaller effects are not ruled out.",
+  INCONCLUSIVE: "The data do not settle the question.",
+  "ESTIMATES ONLY": "Too few real problems were found to run the test, so only estimates are given.",
+};
+const pct = x => (100 * x).toFixed(1) + "%", pts = x => (100 * x).toFixed(1);
+const slot = (title, text) => el("div.slot", {}, el("b", {}, title), el("p", {}, text));
+
+function stages(d) {
+  const p = d.plan, n = (d.labels || []).length, of = l => d.labels.filter(x => x === l).length;
+  const ran = Object.values(d.runs?.done || {}).reduce((a, b) => a + b, 0), need = (d.runs?.needed || 0) * p.models.length;
+  return [
+    ["Collect warnings", "done", "Done", `${p.fixes_scanned.toLocaleString()} security fixes scanned. ${p.usable_warnings} usable warnings, ${p.to_label} chosen to label.`],
+    ["Label by hand", d.frozen ? "done" : n ? "now" : "", d.frozen ? "Done" : n ? "In progress" : p.dates.label, n ? `${n} labelled: ${of("true")} real, ${of("false")} false alarms.` : `A person decides each one. No AI. Target: ${p.target_true} real and ${p.target_false} false.`],
+    ["Freeze the labels", d.frozen ? "done" : "", d.frozen ? "Done" : p.dates.freeze, "After this, no label can change."],
+    ["Run the AI models", d.results || (need && ran >= need) ? "done" : ran ? "now" : "", d.results || (need && ran >= need) ? "Done" : ran ? "In progress" : p.dates.run, need ? `${ran.toLocaleString()} of ${need.toLocaleString()} answers.` : `${p.models.length} models answer every warning under six example settings.`],
+    ["Analyse", d.results ? "done" : "", d.results ? "Done" : p.dates.analyse, "The statistical test is fixed before labelling starts."],
+  ];
+}
+
+function bars(d, key, title, note) {
+  return el("div", {}, el("h3", {}, title), el("p.small", {style: "margin:0 0 10px"}, note),
+    ...Object.entries(S.status.conditions).map(([c, name]) => {
+      const x = d.results?.conditions[c], v = x?.[key], ci = x?.[key + "_ci"];
+      const row = el("div.bar-row", x ? {title: `${name}: ${pct(v)}, 95% interval ${pct(ci[0])} to ${pct(ci[1])}`, tabIndex: 0} : {},
+        el("span", {}, name),
+        el("div.track" + (x ? "" : ".empty"), {}, x && el("i", {style: `width:${100 * v}%`}), x && el("u", {style: `left:${100 * ci[0]}%;width:${100 * (ci[1] - ci[0])}%`})),
+        el("span", {}, x ? pct(v) : "No data"));
+      return row;
+    }));
+}
+
+function modelTable(d) {
+  const names = d.results ? Object.keys(d.results.per_model) : d.plan.models;
+  const cell = (m, k, c) => d.results ? pct(d.results.per_model[m][k][c].rate) : "";
+  return el("div.scroll", {}, el("table", {},
+    el("thead", {}, el("tr", {}, ...["Model", "Real problems dismissed, matched pair", "Same, mismatched pair", "False alarms dismissed, matched pair", "Same, mismatched pair"].map(t => el("th", {scope: "col"}, t)))),
+    el("tbody", {}, ...names.map(m => el("tr", {}, el("th", {scope: "row"}, m), ...[["udr", "C3"], ["udr", "C5"], ["bdr", "C3"], ["bdr", "C5"]].map(([k, c]) =>
+      el(d.results ? "td" : "td.blank", {}, cell(m, k, c) || "No data")))))));
+}
+
+async function openWarning(id) {
+  try {
+    const w = await api("/study/warnings/" + encodeURIComponent(id));
+    const rows = Object.entries(w.answers);
+    $("oneWarning").replaceChildren(el("h3", {}, w.rule), el("p.lead", {}, w.message),
+      el("p", {}, "Label by a person: ", el("b", {}, LABEL[w.label]), `, ${w.confidence} confidence.`),
+      el("div.pair", {}, el("div", {}, el("h3", {}, "Function"), el("div.code", {tabIndex: 0}, ...codeLines(w.function.code, w.function.start, n => n === w.line ? "on" : ""))),
+        ...w.references.map(r => el("div", {}, el("h3", {}, r.kind === "vulnerable" ? "Matched pair: vulnerable" : "Matched pair: patched"), el("div.code", {tabIndex: 0}, ...codeLines(r.code, 1, () => ""))))),
+      rows.length ? el("div.scroll", {}, el("table", {}, el("thead", {}, el("tr", {}, el("th", {}, "Model"), ...Object.values(S.status.conditions).map(n => el("th", {scope: "col"}, n)))),
+        el("tbody", {}, ...rows.map(([m, a]) => el("tr", {}, el("th", {scope: "row"}, m), ...Object.keys(S.status.conditions).map(c => el("td", {title: a[c]?.reason || ""}, a[c] ? SHORT[a[c].verdict] : "No data")))))))
+        : slot("No AI answers yet", `The models run on ${S.study.plan.dates.run}.`));
+  } catch (e) { toast(e.message); }
+}
+
+function drawStudy() {
+  const d = S.study, p = d.plan, r = d.results, labels = d.labels || [], total = Math.max(p.to_label, labels.length);
+  $("study").replaceChildren(
+    el("h2", {}, "Does showing the AI a past fix make it safer?"),
+    el("p.lead", {}, r ? "These figures come from the finished study." : "The study is not finished. Each empty slot fills in when its real file arrives."),
+    ...d.problems.map(t => el("p.problem", {}, t)),
+    el("ol.steps", {}, ...stages(d).map(([name, state, when, text]) => el("li" + (state ? "." + state : ""), {}, el("small", {}, when), el("b", {}, name), el("span", {}, text)))),
+    el("div.block", {}, el("h2", {}, "Main result"),
+      r ? el("div.slot.full", {}, el("b", {}, OUTCOME[r.outcome] || r.outcome),
+          r.outcome === "SUPPORTED" && el("p", {}, "This came " + r.bdr_statement + "."),
+          el("p", {}, `Change in unsafe dismissals, mismatched minus matched: ${pts(r.primary.effect)} points (95% interval ${pts(r.primary.ci[0])} to ${pts(r.primary.ci[1])}${r.tested ? `, p ${r.primary.p < .001 ? "< 0.001" : "= " + r.primary.p.toFixed(3)}` : ""}). Based on ${r.n_true} real problems and ${r.n_false} false alarms.`))
+        : slot("No result yet", `Planned for ${p.dates.analyse}. This will say whether the matched pair led to fewer real problems being dismissed than the mismatched pair.`)),
+    el("div.pair.charts", {}, bars(d, "udr", "Real problems wrongly dismissed", "Lower is safer. Average of the models. The thin line is the 95% interval."),
+      bars(d, "bdr", "False alarms correctly dismissed", "Higher saves more work. Average of the models.")),
+    el("div.block", {}, el("h2", {}, "Each model"), modelTable(d)),
+    el("div.block", {}, el("h2", {}, "Labelled warnings"),
+      el("p", {}, labels.length ? Object.keys(LABEL).map(l => [l, labels.filter(x => x === l).length]).filter(x => x[1]).map(([l, n]) => `${LABEL[l]}: ${n}`).join(". ") + `. ${total - labels.length} ${d.frozen ? "were not needed" : "slots empty"}.` : `One square for each of the ${total} warnings. All are empty until labelling starts.`),
+      el("div.grid", {role: "img", ariaLabel: `${labels.length} of ${total} warnings labelled`}, ...Array.from({length: total}, (_, i) => el("i" + (labels[i] ? "." + labels[i] : ""), {title: labels[i] ? `Warning ${i + 1}: ${LABEL[labels[i]]}` : ""}))),
+      d.warnings ? el("div", {}, el("label", {htmlFor: "pickWarning"}, "Open a warning "),
+          el("select", {id: "pickWarning", onchange: e => e.target.value && openWarning(e.target.value)}, el("option", {value: ""}, "Choose one"),
+            ...d.warnings.map((w, i) => el("option", {value: w.id}, `${i + 1}. ${w.rule} (${LABEL[w.label]})`))), el("div", {id: "oneWarning"}))
+        : slot("Warnings are hidden", "Each warning's code, label and AI answers will open here once the labels are frozen. Showing them earlier could influence the labelling.")));
+}
+
+async function loadStudy() {
+  try { S.study = await api("/study"); drawStudy(); } catch (e) { toast(e.message); }
+}
+
+function draw() {
+  const study = S.phase === 3;
+  $("study").hidden = !study;
+  document.querySelector("main").hidden = $("detail").hidden = study;
+  drawHeader();
+  if (study) return loadStudy();
+  drawCode(); drawList(); drawDetail();
+}
 function choose(i) { S.pick = i; drawCode(); drawList(); drawDetail(); }
 
 async function decide(f, decision, note) {
@@ -254,6 +350,8 @@ async function start() {
   S.model = have.includes(S.status.default_model) ? S.status.default_model : have[0] || null;
   $("phase").append(el("option", {value: 1}, "Phase 1: scan"));
   if (S.phase >= 2) $("phase").append(el("option", {value: 2}, "Phase 2: AI triage"));
+  if (S.phase >= 3) $("phase").append(el("option", {value: 3}, "Phase 3: study"));
+  S.phase = Math.min(S.phase, 2); // open on the working scanner, with the study one choice away
   $("phase").value = S.phase;
   $("phase").onchange = () => { S.phase = +$("phase").value; draw(); };
   $("sample").append(...S.samples.map(s => el("option", {value: s.id}, "Sample: " + s.title)), el("option", {value: ""}, "My own code"));

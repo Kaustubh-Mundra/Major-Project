@@ -1,6 +1,6 @@
 @echo off
 rem Starts PatchGuard. The virtual environment is made before anything is installed.
-rem   start.bat            newest phase
+rem   start.bat            everything
 rem   start.bat --phase 1  phase 1 demo only
 cd /d "%~dp0"
 if not exist ".venv\Scripts\python.exe" (

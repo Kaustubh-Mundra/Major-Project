@@ -8,7 +8,9 @@ DATA = ROOT / "data"
 STATIC = ROOT / "static"
 VAR = Path(os.environ.get("PATCHGUARD_VAR", ROOT / "var"))
 
-PHASE = int(os.environ.get("PATCHGUARD_PHASE", "2"))
+STUDY = Path(os.environ.get("PATCHGUARD_STUDY", ROOT / "study"))
+
+PHASE = int(os.environ.get("PATCHGUARD_PHASE", "3"))
 PORT = int(os.environ.get("PATCHGUARD_PORT", "8000"))
 
 MAX_CODE_BYTES = 200_000

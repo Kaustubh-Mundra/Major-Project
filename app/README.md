@@ -22,8 +22,8 @@ On Linux or macOS, run `sh start.sh`.
 | Phase | Demo | Start | State |
 |---|---|---|---|
 | 1 | Scan code and read each Semgrep warning | `start.bat --phase 1` | Working |
-| 2 | AI triage of each warning, with the example pair | `start.bat` | Working |
-| 3 | The study's results in the app | | Waits for the study's results |
+| 2 | AI triage of each warning, with the example pair | `start.bat --phase 2` | Working |
+| 3 | The study's steps, labelled warnings and results | `start.bat`, then choose Phase 3 at the top | Page ready, slots empty until the study's files exist |
 
 ## Connect an AI model (phase 2)
 
@@ -32,6 +32,10 @@ On Linux or macOS, run `sh start.sh`.
 3. Reload the page and pick the model at the top. The first answer is slow while the model loads, so ask for one before a demo.
 
 Without Ollama, the sample programs show saved answers. These are real answers from a local model, marked with its name and date. They show how the app works and say nothing about how good the method is.
+
+## Fill the study page (phase 3)
+
+Copy the study's files into the `study` folder and choose Phase 3 again. [study/README.md](study/README.md) lists each file, the slot it fills and when it is safe to add.
 
 ## What each example setting means
 
@@ -66,7 +70,7 @@ The prompt wording, answer format and model settings are copied from the study's
 
 ## Files
 
-`patchguard/scanner.py` runs Semgrep, `contexts.py` picks examples, `prompt.py` holds the prompt, `triage.py` calls Ollama, `store.py` saves to `var/patchguard.db`, and `server.py` is the web server. The page is in `static/`.
+`patchguard/scanner.py` runs Semgrep, `contexts.py` picks examples, `prompt.py` holds the prompt, `triage.py` calls Ollama, `store.py` saves to `var/patchguard.db`, `study.py` reads the study's files, and `server.py` is the web server. The page is in `static/`.
 
 Run the tests inside the virtual environment:
 

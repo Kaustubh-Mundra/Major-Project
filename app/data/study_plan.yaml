@@ -1,0 +1,9 @@
+# Fixed facts and dates for the Study page. Counts are from 27 Dec 2026, dates from the project plan.
+# Thresholds belong to prereg.md. The label limits are repeated here only to draw progress.
+fixes_scanned: 5710
+usable_warnings: 311
+to_label: 200
+target_true: 60
+target_false: 40
+models: ["qwen3.5:9b", "granite4.2:8b", "ministral-3:8b"]
+dates: {label: "1 to 8 January", freeze: "9 January", run: "10 to 11 January", analyse: "12 January"}
